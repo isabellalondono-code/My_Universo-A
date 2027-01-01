@@ -76,7 +76,7 @@ const celestialObjects = [
         id: "star-08",
         type: "photo",
         title: "I nostri ricordi",
-        content: "E se il tempo si fermasse qui...",
+        content: "E se il tempo si fermasse qui... (Eres mi persona Favorita)",
         x: 45,
         y: 45
     }
