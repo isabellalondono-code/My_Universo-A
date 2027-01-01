@@ -114,25 +114,7 @@ function createUniverse() {
 
         
 star.addEventListener("click", function() {
-
-    if (object.type === "message") {
-
-        alert(
-            object.title +
-            "\n\n" +
-            object.content
-        );
-
-    } else {
-
-        alert(
-            "I NOSTRI RICORDI ♡" +
-            "\n\n" +
-            "Aquí guardaremos nuestras fotografías especiales."
-        );
-
-    }
-
+    openMemory(object);
 });
 
 
