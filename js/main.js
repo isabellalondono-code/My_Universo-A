@@ -1,7 +1,7 @@
 
 /* =================================
    SOMEWHERE IN THE UNIVERSE
-   Main JavaScript
+   Main Controller
 ================================= */
 
 
@@ -23,6 +23,9 @@ enterButton.addEventListener("click", function() {
 
     // Show universe screen
     universeScreen.hidden = false;
+
+    // Generate celestial objects
+    createUniverse();
 
     // Update browser title
     document.title = "Il mio universo ♡";
