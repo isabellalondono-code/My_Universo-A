@@ -112,11 +112,29 @@ function createUniverse() {
 
         // 3. Open celestial memory
 
-        star.addEventListener("click", function() {
+        
+star.addEventListener("click", function() {
 
-            openMemory(object);
+    if (object.type === "message") {
 
-        });
+        alert(
+            object.title +
+            "\n\n" +
+            object.content
+        );
+
+    } else {
+
+        alert(
+            "I NOSTRI RICORDI ♡" +
+            "\n\n" +
+            "Aquí guardaremos nuestras fotografías especiales."
+        );
+
+    }
+
+});
+
 
         universeMap.appendChild(star);
 
