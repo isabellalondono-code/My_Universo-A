@@ -1,0 +1,227 @@
+
+/* =================================
+   SOMEWHERE IN THE UNIVERSE
+   Main stylesheet
+================================= */
+
+
+/* 1. Global configuration */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --midnight: #080F20;
+    --deep-space: #152747;
+    --nebula: #6478B8;
+    --stardust: #B8A7E8;
+    --starlight: #E4E8FF;
+}
+
+body {
+    background: var(--midnight);
+    color: var(--starlight);
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+
+/* 2. Welcome screen */
+
+#welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(100, 120, 184, 0.20),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(184, 167, 232, 0.12),
+            transparent 35%
+        ),
+        var(--midnight);
+
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* 3. Star effects */
+
+#welcome-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#B8A7E8 1px, transparent 1px);
+
+    background-size: 90px 90px, 140px 140px;
+
+    background-position: 0 0, 40px 50px;
+
+    opacity: 0.45;
+
+    animation: stars 35s linear infinite;
+}
+
+
+/* 4. Welcome content */
+
+.welcome-content {
+    width: min(90%, 700px);
+    padding: 30px;
+    animation: appear 2s ease;
+}
+
+.system-label {
+    color: #91A5D0;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.welcome-content h2 {
+    color: var(--stardust);
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.welcome-message {
+    color: #B7C7E1;
+    font-size: 17px;
+    font-style: italic;
+    margin-bottom: 45px;
+}
+
+
+/* 5. Enter button */
+
+#enter-universe {
+    background: transparent;
+    color: var(--starlight);
+
+    border: 1px solid var(--stardust);
+    border-radius: 30px;
+
+    padding: 15px 30px;
+
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+}
+
+#enter-universe:hover {
+    background: rgba(184, 167, 232, 0.15);
+    box-shadow: 0 0 25px rgba(184, 167, 232, 0.3);
+    transform: translateY(-3px);
+}
+
+
+/* 6. System status */
+
+.system-status {
+    color: #7589AC;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 55px;
+}
+
+
+/* 7. Universe screen */
+
+#universe-screen {
+    min-height: 100vh;
+    background: var(--midnight);
+}
+
+#universe-screen[hidden] {
+    display: none;
+}
+
+.universe-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px;
+    color: #A9BCD6;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* 8. Animations */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes stars {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-90px);
+    }
+}
+
+
+/* 9. Mobile adaptation */
+
+@media (max-width: 600px) {
+
+    .welcome-content {
+        padding: 15px;
+    }
+
+    .system-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .welcome-message {
+        font-size: 15px;
+    }
+
+    .universe-header {
+        padding: 15px;
+        font-size: 9px;
+    }
+
+}
