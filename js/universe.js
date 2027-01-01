@@ -182,13 +182,33 @@ function openMemory(object) {
                 ${object.content}
             </p>
 
-            ${isPhoto ? `
-                <div class="photo-placeholder">
-                    ✧
+            
+${isPhoto ? `
+    <div class="memory-gallery">
 
-                    <p>Le nostre fotografie arriveranno qui...</p>
-                </div>
-            ` : ""}
+        <img src="images/IMG20261129162053.jpg"
+             alt="Un momento especial"
+             class="memory-photo">
+
+        <img src="images/IMG20261128190205.jpg"
+             alt="Un recuerdo especial"
+             class="memory-photo">
+
+        <img src="images/IMG20261206183831.jpg"
+             alt="Un beso"
+             class="memory-photo">
+
+        <img src="images/IMG20261206203215.jpg"
+             alt="Un momento especial"
+             class="memory-photo">
+
+        <img src="images/IMG20261116114426.jpg"
+             alt="Un recuerdo especial"
+             class="memory-photo">
+
+    </div>
+` : ""}
+
 
             <p class="memory-signature">
                 Con amore ♡
